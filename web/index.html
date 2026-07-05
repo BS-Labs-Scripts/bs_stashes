@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BS Stashes Directory</title>
+    <style>
+        html,
+        body {
+            background: transparent !important;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="app" class="stash-app" aria-label="BS stashes directory">
+        <section class="stash-shell">
+            <header class="topbar">
+                <div class="brand-lockup">
+                    <div class="brand-mark" aria-hidden="true">V</div>
+                    <div>
+                        <p class="eyebrow">BS Stashes</p>
+                        <h1>Stash Directory</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button id="refreshButton" class="icon-button" type="button" title="Refresh stash list">
+                        <span aria-hidden="true">R</span>
+                        <span>Refresh</span>
+                    </button>
+                    <button id="closeButton" class="icon-button icon-only" type="button" title="Close">
+                        <span aria-hidden="true">X</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="summary-grid" aria-label="Stash summary">
+                <article class="summary-card">
+                    <span>Total</span>
+                    <strong id="totalCount">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span>Nearby</span>
+                    <strong id="nearbyCount">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span>Locked</span>
+                    <strong id="lockedCount">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span>Cold</span>
+                    <strong id="coldCount">0</strong>
+                </article>
+            </section>
+
+            <section class="toolbar" aria-label="Directory filters">
+                <label class="search-box">
+                    <span aria-hidden="true">/</span>
+                    <input id="searchInput" type="search" placeholder="Search stashes or props" autocomplete="off">
+                </label>
+
+                <div class="filter-group" role="tablist" aria-label="Filter stashes">
+                    <button class="filter-button is-active" type="button" data-filter="all">All</button>
+                    <button class="filter-button" type="button" data-filter="nearby">Nearby</button>
+                    <button class="filter-button" type="button" data-filter="locked">Locked</button>
+                    <button class="filter-button" type="button" data-filter="cold">Cold</button>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <section class="stash-list-panel" aria-label="Placed stashes">
+                    <div id="stashList" class="stash-list"></div>
+                    <div id="emptyState" class="empty-state" hidden>
+                        <strong>No stashes found</strong>
+                        <span>Adjust the search or filter.</span>
+                    </div>
+                </section>
+
+                <aside class="details-panel" aria-label="Selected stash details">
+                    <div id="detailsEmpty" class="details-empty">
+                        <strong>No stash selected</strong>
+                        <span>The nearest stash appears first.</span>
+                    </div>
+
+                    <div id="detailsContent" class="details-content" hidden>
+                        <div class="details-heading">
+                            <div>
+                                <p class="eyebrow">Selected stash</p>
+                                <h2 id="detailTitle">Stash</h2>
+                            </div>
+                            <span id="detailDistance" class="distance-pill">0.0m</span>
+                        </div>
+
+                        <div id="detailBadges" class="badge-row"></div>
+
+                        <dl class="detail-grid">
+                            <div>
+                                <dt>Slots</dt>
+                                <dd id="detailSlots">0</dd>
+                            </div>
+                            <div>
+                                <dt>Max weight</dt>
+                                <dd id="detailWeight">0</dd>
+                            </div>
+                            <div>
+                                <dt>Interaction</dt>
+                                <dd id="detailMode">Target</dd>
+                            </div>
+                            <div>
+                                <dt>Heading</dt>
+                                <dd id="detailHeading">0.0</dd>
+                            </div>
+                            <div class="wide">
+                                <dt>Coords</dt>
+                                <dd id="detailCoords">0.00, 0.00, 0.00</dd>
+                            </div>
+                            <div class="wide">
+                                <dt>Prop</dt>
+                                <dd id="detailProp">None</dd>
+                            </div>
+                        </dl>
+
+                        <div class="details-actions">
+                            <button id="trackButton" class="primary-button secondary" type="button">Set GPS</button>
+                            <button id="openButton" class="primary-button" type="button">Open</button>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

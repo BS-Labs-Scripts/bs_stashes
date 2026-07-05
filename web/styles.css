@@ -1,0 +1,567 @@
+:root {
+    --bg: rgba(12, 13, 16, 0.92);
+    --panel: #17191f;
+    --panel-2: #1d2028;
+    --panel-3: #111318;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.15);
+    --text: #f4f6f8;
+    --muted: #a6adba;
+    --muted-2: #6f7785;
+    --teal: #2dd4bf;
+    --amber: #f59e0b;
+    --red: #f87171;
+    --green: #34d399;
+    --shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    letter-spacing: 0;
+}
+
+body.is-preview {
+    background: #49a5ff;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+.stash-app {
+    position: fixed;
+    inset: 0;
+    display: none;
+    place-items: center;
+    padding: 32px;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+}
+
+.stash-app.is-open {
+    display: grid;
+    background: rgba(5, 6, 8, 0.32);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.stash-shell {
+    width: min(1160px, calc(100vw - 40px));
+    height: min(720px, calc(100vh - 40px));
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.brand-mark {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    color: #0c0d10;
+    font-size: 24px;
+    font-weight: 900;
+    background: var(--teal);
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.eyebrow {
+    margin: 0 0 3px;
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+h1,
+h2 {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+.topbar-actions,
+.details-actions,
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-button,
+.primary-button,
+.filter-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.icon-button:hover,
+.primary-button:hover,
+.filter-button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(45, 212, 191, 0.48);
+}
+
+.icon-button {
+    padding: 0 12px;
+}
+
+.icon-only {
+    width: 38px;
+    padding: 0;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.summary-card {
+    min-width: 0;
+    padding: 12px 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.summary-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.summary-card strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.search-box {
+    min-width: 240px;
+    max-width: 440px;
+    width: 42%;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    color: var(--muted-2);
+    background: var(--panel-3);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+.search-box input::placeholder {
+    color: var(--muted-2);
+}
+
+.filter-button {
+    padding: 0 13px;
+    color: var(--muted);
+}
+
+.filter-button.is-active {
+    color: #0c0d10;
+    background: var(--teal);
+    border-color: var(--teal);
+}
+
+.content-grid {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(310px, 0.75fr);
+    gap: 14px;
+}
+
+.stash-list-panel,
+.details-panel {
+    min-height: 0;
+    background: var(--panel-3);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.stash-list-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.stash-list {
+    height: 100%;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.stash-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+.stash-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 7px;
+}
+
+.stash-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    color: inherit;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.stash-card:hover,
+.stash-card.is-selected {
+    border-color: rgba(45, 212, 191, 0.56);
+    background: var(--panel-2);
+}
+
+.stash-card:last-child {
+    margin-bottom: 0;
+}
+
+.stash-card-main {
+    min-width: 0;
+}
+
+.stash-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.stash-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge,
+.distance-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 23px;
+    padding: 3px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.badge.locked {
+    color: #ffb4b4;
+    border-color: rgba(248, 113, 113, 0.38);
+}
+
+.badge.cold {
+    color: #9af7ed;
+    border-color: rgba(45, 212, 191, 0.4);
+}
+
+.badge.nearby {
+    color: #b7f8d9;
+    border-color: rgba(52, 211, 153, 0.4);
+}
+
+.stash-card-distance {
+    align-self: start;
+    color: var(--amber);
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.details-panel {
+    min-width: 0;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.details-empty,
+.empty-state {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.details-empty strong,
+.empty-state strong {
+    color: var(--text);
+}
+
+.details-content {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 16px;
+}
+
+.details-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+}
+
+.distance-pill {
+    color: var(--amber);
+    flex: 0 0 auto;
+}
+
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.detail-grid {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.detail-grid div {
+    min-width: 0;
+    padding: 11px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.detail-grid .wide {
+    grid-column: 1 / -1;
+}
+
+dt {
+    margin: 0 0 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+dd {
+    margin: 0;
+    min-width: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.details-actions {
+    justify-content: flex-end;
+}
+
+.primary-button {
+    min-width: 112px;
+    padding: 0 16px;
+    color: #0c0d10;
+    font-weight: 900;
+    background: var(--amber);
+    border-color: rgba(245, 158, 11, 0.7);
+}
+
+.primary-button.secondary {
+    color: var(--text);
+    background: var(--panel-2);
+    border-color: var(--line-strong);
+}
+
+.primary-button:disabled {
+    color: var(--muted-2);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--line);
+    cursor: not-allowed;
+    transform: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 920px) {
+    .stash-app {
+        padding: 14px;
+    }
+
+    .stash-shell {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+        padding: 14px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: none;
+    }
+
+    .filter-group {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+
+    .filter-button {
+        flex: 1 0 auto;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .details-panel {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .summary-grid {
+        gap: 8px;
+    }
+
+    .summary-card strong {
+        font-size: 21px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-actions {
+        flex-direction: column;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+}

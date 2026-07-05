@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS `bs_stashes` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `stash_name` VARCHAR(80) NOT NULL,
+    `label` VARCHAR(80) NOT NULL,
+    `slots` INT NOT NULL,
+    `max_weight` INT NOT NULL,
+    `interaction_mode` VARCHAR(10) NOT NULL DEFAULT 'target',
+    `coords_x` DOUBLE NOT NULL,
+    `coords_y` DOUBLE NOT NULL,
+    `coords_z` DOUBLE NOT NULL,
+    `heading` FLOAT NOT NULL DEFAULT 0,
+    `zone_width` FLOAT NOT NULL DEFAULT 1.4,
+    `zone_length` FLOAT NOT NULL DEFAULT 1.4,
+    `zone_height` FLOAT NOT NULL DEFAULT 2.2,
+    `distance` FLOAT NOT NULL DEFAULT 2.0,
+    `prop_model` VARCHAR(80) DEFAULT NULL,
+    `passcode` VARCHAR(24) DEFAULT NULL,
+    `is_refrigerator` TINYINT(1) NOT NULL DEFAULT 0,
+    `created_by` VARCHAR(80) DEFAULT NULL,
+    `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `stash_name` (`stash_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
